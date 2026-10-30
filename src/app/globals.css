@@ -176,6 +176,10 @@ body::before {
   z-index: 1;
   pointer-events: none;
   opacity: 0.85;
+  /* A canvas is a replaced element: without an explicit size it draws at
+     its bitmap size, which here is a quarter of the viewport. */
+  width: 100%;
+  height: 100%;
 }
 
 /* ---- About: a loose pile of cards and photos ---- */
