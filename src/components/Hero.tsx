@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { profile } from "@/content/site";
 import Wordmark from "./Wordmark";
+import Divider from "./Divider";
 
 /* Where the mark and the photo end up once the stage has played out. */
 const GUTTER = 24;
@@ -82,7 +83,7 @@ export default function Hero() {
 
       // The rule and band that fix the docked mark as a header.
       const dock = Math.max(0, (p - 0.55) / 0.45);
-      rule.style.transform = `scaleX(${dock})`;
+      rule.style.transform = `translateX(-50%) scaleX(${dock})`;
       rule.style.opacity = String(dock);
       if (band) band.style.opacity = String(dock * 0.96);
     }
@@ -181,11 +182,15 @@ export default function Hero() {
           />
         </a>
 
+        {/* Centred, and narrow enough that it never reaches the mark or
+            the avatar — a full-width rule cut straight through both. */}
         <div
           ref={ruleRef}
-          className="absolute inset-x-0 top-[72px] h-px origin-left bg-hair"
-          style={{ transform: "scaleX(0)", opacity: 0 }}
-        />
+          className="absolute left-1/2 top-[52px] hidden w-[min(640px,46vw)] origin-center text-ash sm:block"
+          style={{ transform: "translateX(-50%) scaleX(0)", opacity: 0 }}
+        >
+          <Divider />
+        </div>
       </div>
 
       {/* The stage only supplies the scroll travel now. */}
