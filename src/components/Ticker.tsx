@@ -15,7 +15,7 @@ export default function Ticker() {
             className="chrome flex items-center whitespace-nowrap px-5 text-sm text-dim"
           >
             {item}
-            <span className="ml-5 text-red/50">·</span>
+            <span className="ml-5 text-accent/50">·</span>
           </span>
         ))}
       </div>

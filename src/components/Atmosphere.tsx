@@ -69,8 +69,8 @@ export default function Atmosphere() {
         const r = b.r * Math.min(w, h);
 
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        g.addColorStop(0, "rgba(28,25,23,0.55)");
-        g.addColorStop(1, "rgba(28,25,23,0)");
+        g.addColorStop(0, "rgba(151,149,142,0.26)");
+        g.addColorStop(1, "rgba(151,149,142,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -103,8 +103,8 @@ export default function Atmosphere() {
       if (!light) return;
       const el = e.target as HTMLElement | null;
       const interactive = el?.closest("a, button, [role='button'], input, textarea");
-      const red = el?.closest("[data-light='red']");
-      light.dataset.over = red ? "red" : interactive ? "link" : "";
+      const accent = el?.closest("[data-light='accent']");
+      light.dataset.over = accent ? "accent" : interactive ? "link" : "";
       light.style.opacity = "1";
     }
     function onLeave() {
@@ -126,6 +126,7 @@ export default function Atmosphere() {
 
   return (
     <>
+      <div className="grid-field" aria-hidden="true" />
       <canvas ref={canvasRef} className="mist" aria-hidden="true" />
       <div ref={lightRef} className="light" aria-hidden="true" style={{ opacity: 0 }} />
     </>

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { profile } from "@/content/site";
 import Wordmark from "./Wordmark";
 import Divider from "./Divider";
+import ParticleName from "./ParticleName";
 
 /* Where the mark and the photo end up once the stage has played out. */
 const GUTTER = 24;
@@ -19,6 +20,8 @@ export default function Hero() {
   const metaRef = useRef<HTMLDivElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
   const bandRef = useRef<HTMLDivElement>(null);
+  const inkRef = useRef<HTMLSpanElement>(null);
+  const dustRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -27,6 +30,8 @@ export default function Hero() {
     const meta = metaRef.current;
     const rule = ruleRef.current;
     const band = bandRef.current;
+    const ink = inkRef.current;
+    const dust = dustRef.current;
     if (!stage || !mark || !photo || !meta || !rule) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,9 +66,18 @@ export default function Hero() {
       const y = lerp(y0, GUTTER * 0.7, p);
       mark.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
 
-      /* The red advances across the name as the mark shrinks, so the small
-         header mark ends up almost entirely red. Reverses on the way up. */
+      /* The accent advances across the name as the mark shrinks, so the small
+         header mark ends up almost entirely accent. Reverses on the way up. */
       mark.style.setProperty("--mark-break", `${lerp(55, 10, p).toFixed(1)}%`);
+
+      /* Particles own the opening; the crisp mark takes over before it is
+         small enough for individual dots to turn to mush. */
+      const solid = Math.min(1, Math.max(0, (p - 0.06) / 0.2));
+      if (ink) ink.style.opacity = String(solid);
+      if (dust) {
+        dust.style.opacity = String(1 - solid);
+        dust.style.pointerEvents = solid > 0.5 ? "none" : "auto";
+      }
 
       /* The photo: centre plate to a circular avatar, top-right. It starts
          a beat later so the two do not move in lockstep. */
@@ -159,13 +173,26 @@ export default function Hero() {
           aria-label={`${profile.name} — back to top`}
           className="pointer-events-auto absolute left-0 top-0 origin-top-left will-change-transform"
         >
-          <Wordmark text={profile.name} className="text-[17vw] sm:text-[16vw]" />
+          <span className="relative inline-block">
+            <Wordmark
+              ref={inkRef}
+              text={profile.name}
+              className="text-[17vw] sm:text-[16vw]"
+            />
+            <div
+              ref={dustRef}
+              className="pointer-events-none absolute inset-0"
+              aria-hidden="true"
+            >
+              <ParticleName sourceRef={inkRef} className="block h-full w-full" />
+            </div>
+          </span>
         </a>
 
         <a
           ref={photoRef}
           href="#contact"
-          data-light="red"
+          data-light="accent"
           aria-label="contact"
           className="pointer-events-auto absolute left-0 top-0 w-[min(42vw,380px)] origin-top-left overflow-hidden will-change-transform"
         >

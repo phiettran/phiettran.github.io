@@ -194,7 +194,7 @@ export default function NowPlaying({
             a transport control. Nothing here can drive my playback, and a
             button that pretended to would be a dead control. */}
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red text-ground transition-transform duration-300 group-hover:scale-110"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-ground transition-transform duration-300 group-hover:scale-110"
           title={track.isPlaying ? "play on spotify" : "open on spotify"}
         >
           <svg viewBox="0 0 24 24" className="ml-0.5 h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
@@ -240,7 +240,7 @@ export default function NowPlaying({
         href={track.url}
         target="_blank"
         rel="noreferrer"
-        className="group block rounded-[3px] outline-none focus-visible:ring-2 focus-visible:ring-red/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+        className="group block rounded-[3px] outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
         aria-label={`${track.title} by ${track.artist} — open on Spotify`}
       >
         {card}

@@ -10,7 +10,7 @@ export default function Footer() {
 
           <a
             href={`mailto:${profile.email}`}
-            className="chrome mt-7 inline-block break-all rounded-full bg-red px-7 py-3.5 text-panel shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift"
+            className="chrome mt-7 inline-block break-all rounded-full bg-accent px-7 py-3.5 text-panel shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift"
           >
             {profile.email}
           </a>
@@ -22,7 +22,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="chrome text-sm text-dim underline decoration-hair decoration-2 underline-offset-4 transition-colors hover:text-red"
+                  className="chrome text-sm text-dim underline decoration-hair decoration-2 underline-offset-4 transition-colors hover:text-accent"
                 >
                   {social.label}
                 </a>

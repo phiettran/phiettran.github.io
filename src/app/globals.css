@@ -10,19 +10,19 @@
   font-display: swap;
 }
 
-/* Layout concept: a title card. Near-black ground, one hot red, and a
+/* Layout concept: a title card. Near-black ground, one hot accent, and a
    single light source that follows the cursor through drifting mist. */
 
 @theme {
-  --color-ground: #0a0908;   /* warm-biased near-black, never pure */
-  --color-panel: #141211;    /* a surface lifted just off the ground */
-  --color-chalk: #f2ede4;    /* lettering and body */
-  --color-dim: #8e8780;      /* metadata, credits */
-  --color-ash: #5b5651;      /* the quietest readable value */
-  --color-hair: #2a2724;     /* hairline rules */
-  --color-red: #d92b1e;      /* the only colour on the site */
-  --color-red-deep: #b51f15;
-  --color-veil: #1c1917;
+  --color-ground: #f4f3ef;   /* paper, warm-neutral, never pure white */
+  --color-panel: #fbfaf7;    /* a surface lifted off the paper */
+  --color-chalk: #1a1b1f;    /* ink: near-black with a blue bias */
+  --color-dim: #6b6d73;      /* metadata, credits */
+  --color-ash: #9b9da2;      /* the quietest readable value */
+  --color-hair: #dedcd6;     /* hairline rules */
+  --color-accent: #2b4c7e;   /* navy — the only colour on the site */
+  --color-accent-deep: #1f3a5f;
+  --color-veil: #e9e7e1;
 
   --font-credit: var(--font-jost), "Futura", "Avenir Next", sans-serif;
   --font-display: "Moonscape", var(--font-display-face), "Didot", serif;
@@ -50,7 +50,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -80,7 +80,8 @@ body::after {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.13;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
@@ -92,14 +93,30 @@ body::before {
   pointer-events: none;
   background: radial-gradient(
     120% 85% at 50% 45%,
-    transparent 40%,
-    rgb(0 0 0 / 0.55) 100%
+    transparent 45%,
+    rgb(26 27 31 / 0.1) 100%
   );
 }
 
 ::selection {
-  background: var(--color-red);
+  background: var(--color-accent);
   color: var(--color-chalk);
+}
+
+/* Blueprint grid under everything, faded off at the edges so the page
+   does not read as graph paper. */
+.grid-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, var(--color-hair) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-hair) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(130% 110% at 50% 38%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(130% 110% at 50% 38%, #000 50%, transparent 100%);
 }
 
 /* ---- The wordmark ---- */
@@ -113,19 +130,19 @@ body::before {
   letter-spacing: -0.015em;
   white-space: nowrap;
 
-  /* The hard cream/red break is painted behind and clipped to the glyphs. */
+  /* The hard cream/accent break is painted behind and clipped to the glyphs. */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 
   /* Ragged edges, then bloom. Order matters: rough it up, then light it. */
   filter: url(#mark-grain)
-    drop-shadow(0 0 18px rgb(242 237 228 / 0.18))
-    drop-shadow(0 0 60px rgb(217 43 30 / 0.12));
+    drop-shadow(0 1px 0 rgb(26 27 31 / 0.08))
+    drop-shadow(0 0 26px rgb(43 76 126 / 0.1));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mark { filter: drop-shadow(0 0 18px rgb(242 237 228 / 0.18)); }
+  .mark { filter: drop-shadow(0 1px 0 rgb(26 27 31 / 0.08)); }
 }
 
 /* ---- The cursor light, and the mist it moves through ---- */
@@ -143,13 +160,13 @@ body::before {
   width: 14px;
   height: 14px;
   margin: -7px 0 0 -7px;
-  border: 1px solid rgb(242 237 228 / 0.9);
+  border: 1px solid rgb(26 27 31 / 0.7);
   border-radius: 50%;
   pointer-events: none;
-  mix-blend-mode: screen;
+  mix-blend-mode: multiply;
   box-shadow:
-    0 0 10px 2px rgb(242 237 228 / 0.28),
-    0 0 36px 10px rgb(242 237 228 / 0.1);
+    0 0 10px 2px rgb(26 27 31 / 0.12),
+    0 0 34px 10px rgb(26 27 31 / 0.06);
   transition: width 0.3s ease, height 0.3s ease, margin 0.3s ease,
     border-color 0.3s ease, opacity 0.3s ease;
 }
@@ -160,14 +177,14 @@ body::before {
   width: 46px;
   height: 46px;
   margin: -23px 0 0 -23px;
-  border-color: rgb(242 237 228 / 0.45);
+  border-color: rgb(26 27 31 / 0.35);
 }
 
-.light[data-over="red"] {
-  border-color: rgb(217 43 30 / 0.95);
+.light[data-over="accent"] {
+  border-color: rgb(43 76 126 / 0.9);
   box-shadow:
-    0 0 12px 2px rgb(217 43 30 / 0.35),
-    0 0 44px 12px rgb(217 43 30 / 0.12);
+    0 0 12px 2px rgb(43 76 126 / 0.25),
+    0 0 42px 12px rgb(43 76 126 / 0.1);
 }
 
 .mist {
@@ -175,7 +192,7 @@ body::before {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0.9;
   /* A canvas is a replaced element: without an explicit size it draws at
      its bitmap size, which here is a quarter of the viewport. */
   width: 100%;
@@ -209,7 +226,7 @@ body::before {
 .pile-item:focus-within {
   transform: rotate(0deg) translateY(-6px) scale(1.03);
   z-index: 60;
-  filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.65));
+  filter: drop-shadow(0 16px 34px rgb(26 27 31 / 0.16));
 }
 
 @media (max-width: 640px) {

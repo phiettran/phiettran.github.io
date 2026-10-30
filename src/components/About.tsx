@@ -104,7 +104,7 @@ export default function About() {
             return (
               <div key={`n-${i}`} className="pile-item" style={style} tabIndex={0}>
                 <div className="flex gap-3 rounded-[var(--radius-soft)] border border-hair bg-panel px-5 py-4 shadow-soft">
-                  <span className="font-script text-xl leading-none text-red/70">
+                  <span className="font-script text-xl leading-none text-accent/70">
                     {item.index}
                   </span>
                   <span className="leading-relaxed text-chalk/80">{item.text}</span>

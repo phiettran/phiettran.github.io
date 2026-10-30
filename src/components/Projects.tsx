@@ -117,7 +117,7 @@ export default function Projects() {
               onClick={() => setActive(project)}
               aria-label={`${project.title} — open details`}
               aria-haspopup="dialog"
-              className="group block cursor-pointer overflow-hidden rounded-[var(--radius-soft)] border border-hair bg-panel text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-red/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+              className="group block cursor-pointer overflow-hidden rounded-[var(--radius-soft)] border border-hair bg-panel text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-veil/50">
                 <Media
@@ -147,7 +147,7 @@ export default function Projects() {
                   ))}
                 </ul>
 
-                <span className="chrome mt-5 inline-block text-sm text-red opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="chrome mt-5 inline-block text-sm text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   have a closer look →
                 </span>
               </div>
@@ -229,7 +229,7 @@ function Detail({
                         href={link.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="chrome group/link inline-flex items-center gap-1 text-sm text-red underline decoration-red/25 underline-offset-4 transition-colors hover:decoration-red"
+                        className="chrome group/link inline-flex items-center gap-1 text-sm text-accent underline decoration-accent/25 underline-offset-4 transition-colors hover:decoration-accent"
                       >
                         {link.label}
                         <span
