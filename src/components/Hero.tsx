@@ -56,7 +56,7 @@ export default function Hero() {
       const endScale = markH ? MARK_END_H / markH : 0.12;
       const s = lerp(1, endScale, p);
       const x0 = (vw - markW) / 2;
-      const y0 = vh * 0.07 - markH * 0.16; // clipped by the top edge
+      const y0 = vh * 0.15; // clear of the nav, not clipped by the top
       const x = lerp(x0, GUTTER, p);
       const y = lerp(y0, GUTTER * 0.7, p);
       mark.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
@@ -68,10 +68,10 @@ export default function Hero() {
       /* The photo: centre plate to a circular avatar, top-right. It starts
          a beat later so the two do not move in lockstep. */
       const pp = Math.max(0, (p - 0.12) / 0.88);
-      const bigW = Math.min(vw * 0.46, 420);
+      const bigW = Math.min(vw * 0.42, 380);
       const ps = lerp(1, PHOTO_END / bigW, pp);
       const px0 = (vw - bigW) / 2;
-      const py0 = vh * 0.3;
+      const py0 = vh * 0.4;
       const px = lerp(px0, vw - GUTTER - PHOTO_END, pp);
       const py = lerp(py0, GUTTER * 0.7, pp);
       photo.style.transform = `translate(${px}px, ${py}px) scale(${ps})`;
@@ -167,7 +167,7 @@ export default function Hero() {
           href="#contact"
           data-light="red"
           aria-label="contact"
-          className="pointer-events-auto absolute left-0 top-0 w-[min(46vw,420px)] origin-top-left overflow-hidden will-change-transform"
+          className="pointer-events-auto absolute left-0 top-0 w-[min(42vw,380px)] origin-top-left overflow-hidden will-change-transform"
         >
           <img
             src="/headshot.jpg"
