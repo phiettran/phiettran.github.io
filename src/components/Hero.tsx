@@ -6,17 +6,18 @@ import Wordmark from "./Wordmark";
 
 /* Where the mark and the photo end up once the stage has played out. */
 const GUTTER = 24;
-const MARK_END_H = 26; // px cap-height of the small mark
+const MARK_END_H = 30; // px cap-height of the docked mark
 const PHOTO_END = 44; // px diameter of the avatar
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export default function Hero() {
   const stageRef = useRef<HTMLElement>(null);
-  const markRef = useRef<HTMLDivElement>(null);
-  const photoRef = useRef<HTMLDivElement>(null);
+  const markRef = useRef<HTMLAnchorElement>(null);
+  const photoRef = useRef<HTMLAnchorElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
+  const bandRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -24,6 +25,7 @@ export default function Hero() {
     const photo = photoRef.current;
     const meta = metaRef.current;
     const rule = ruleRef.current;
+    const band = bandRef.current;
     if (!stage || !mark || !photo || !meta || !rule) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -78,8 +80,11 @@ export default function Hero() {
       meta.style.opacity = String(Math.max(0, 1 - p * 2.1));
       meta.style.transform = `translateY(${p * 26}px)`;
 
-      // The rule that fixes the shrunken mark as a header.
-      rule.style.transform = `scaleX(${Math.max(0, (p - 0.55) / 0.45)})`;
+      // The rule and band that fix the docked mark as a header.
+      const dock = Math.max(0, (p - 0.55) / 0.45);
+      rule.style.transform = `scaleX(${dock})`;
+      rule.style.opacity = String(dock);
+      if (band) band.style.opacity = String(dock * 0.96);
     }
 
     function frame() {
@@ -118,9 +123,10 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={stageRef} id="top" className="relative h-[220vh]">
-      <div className="sticky top-0 h-screen overflow-hidden">
-        {/* Grain filter for the mark. Lives here so it loads with the hero. */}
+    <>
+      {/* The docked layer. Fixed, not sticky, so the mark and the avatar
+          stay put for the whole page instead of ending with the stage. */}
+      <div className="pointer-events-none fixed inset-0 z-50">
         <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0">
           <filter id="mark-grain" x="-6%" y="-20%" width="112%" height="140%">
             <feTurbulence
@@ -141,22 +147,27 @@ export default function Hero() {
         </svg>
 
         <div
-          ref={markRef}
-          className="absolute left-0 top-0 z-20 origin-top-left will-change-transform"
-        >
-          <Wordmark
-            text={profile.name}
-            className="text-[17vw] sm:text-[16vw]"
-          />
-        </div>
+          ref={bandRef}
+          className="absolute inset-x-0 top-0 h-[72px] bg-ground/85 backdrop-blur-sm"
+          style={{ opacity: 0 }}
+        />
 
-        <div
-          ref={photoRef}
-          data-light="red"
-          className="absolute left-0 top-0 z-10 w-[min(46vw,420px)] origin-top-left overflow-hidden will-change-transform"
+        <a
+          ref={markRef}
+          href="#top"
+          aria-label={`${profile.name} — back to top`}
+          className="pointer-events-auto absolute left-0 top-0 origin-top-left will-change-transform"
         >
-          {/* Graded to monochrome so vermillion stays the only colour, and
-              vignetted at the edges so the plate sits in the dark. */}
+          <Wordmark text={profile.name} className="text-[17vw] sm:text-[16vw]" />
+        </a>
+
+        <a
+          ref={photoRef}
+          href="#contact"
+          data-light="red"
+          aria-label="contact"
+          className="pointer-events-auto absolute left-0 top-0 w-[min(46vw,420px)] origin-top-left overflow-hidden will-change-transform"
+        >
           <img
             src="/headshot.jpg"
             alt={profile.name}
@@ -168,24 +179,28 @@ export default function Hero() {
                 "radial-gradient(130% 115% at 50% 42%, #000 52%, transparent 100%)",
             }}
           />
-        </div>
+        </a>
 
         <div
           ref={ruleRef}
-          className="absolute left-0 right-0 top-[58px] z-20 h-px origin-left bg-hair"
-          style={{ transform: "scaleX(0)" }}
+          className="absolute inset-x-0 top-[72px] h-px origin-left bg-hair"
+          style={{ transform: "scaleX(0)", opacity: 0 }}
         />
+      </div>
 
-        {/* Corner credits, as on a title card. */}
-        <div ref={metaRef} className="absolute inset-0 z-20">
-          <span className="chrome absolute bottom-6 left-6 rounded-full border border-hair px-3 py-1.5 text-[0.62rem] text-dim">
-            {profile.role}
-          </span>
-          <div className="chrome absolute bottom-6 right-6 text-right text-[0.62rem] leading-relaxed text-dim">
-            {profile.blurb}
+      {/* The stage only supplies the scroll travel now. */}
+      <section ref={stageRef} id="top" className="relative h-[220vh]">
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <div ref={metaRef} className="absolute inset-0 z-20">
+            <span className="chrome absolute bottom-6 left-6 rounded-full border border-hair px-3 py-1.5 text-[0.62rem] text-dim">
+              {profile.role}
+            </span>
+            <div className="chrome absolute bottom-6 right-6 max-w-[42ch] text-right text-[0.62rem] leading-relaxed text-dim">
+              {profile.blurb}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
