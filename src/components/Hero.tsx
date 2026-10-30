@@ -184,7 +184,7 @@ export default function Hero() {
               className="pointer-events-none absolute inset-0"
               aria-hidden="true"
             >
-              <ParticleName sourceRef={inkRef} className="block h-full w-full" />
+              <ParticleName sourceRef={inkRef} className="absolute" />
             </div>
           </span>
         </a>

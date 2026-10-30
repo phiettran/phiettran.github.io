@@ -38,6 +38,7 @@ export default function ParticleName({
     let particles: Particle[] = [];
     let raf = 0;
     let dpr = 1;
+    let bleed = 0;
     const pointer = { x: -9999, y: -9999, active: false };
 
     const css = getComputedStyle(document.documentElement);
@@ -47,21 +48,39 @@ export default function ParticleName({
     function build() {
       if (!canvas || !source || !ctx) return;
       const s = getComputedStyle(source);
-      const rect = source.getBoundingClientRect();
-      if (rect.width < 2) return;
+      /* Layout size, not getBoundingClientRect: the hero scales this mark,
+         and a transformed rect would size the bitmap smaller than the text
+         drawn into it, clipping the last letter. */
+      const w = source.offsetWidth;
+      const h = source.offsetHeight;
+      if (w < 2) return;
+
+      /* Glyphs overhang the layout box — the descender on "p" below it, and
+         tracking differences at the right edge — so the bitmap gets bleed
+         on every side and is offset back over the mark. */
+      const size = parseFloat(s.fontSize);
+      bleed = Math.ceil(size * 0.2);
 
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.ceil(rect.width * dpr);
-      canvas.height = Math.ceil(rect.height * dpr);
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
+      canvas.width = Math.ceil((w + bleed * 2) * dpr);
+      canvas.height = Math.ceil((h + bleed * 2) * dpr);
+      canvas.style.width = `${w + bleed * 2}px`;
+      canvas.style.height = `${h + bleed * 2}px`;
+      canvas.style.left = `${-bleed}px`;
+      canvas.style.top = `${-bleed}px`;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = `${s.fontWeight} ${parseFloat(s.fontSize) * dpr}px ${s.fontFamily}`;
+      ctx.font = `${s.fontWeight} ${size * dpr}px ${s.fontFamily}`;
+      /* Canvas ignores CSS tracking unless told; without this the word is
+         drawn wider than the element and the last letter is cut off. */
+      if ("letterSpacing" in ctx) {
+        (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
+          `${parseFloat(s.letterSpacing || "0") * dpr}px`;
+      }
       ctx.textBaseline = "top";
       ctx.fillStyle = "#000";
-      ctx.fillText(source.textContent ?? "", 0, 0);
+      ctx.fillText(source.textContent ?? "", bleed * dpr, bleed * dpr);
 
       const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const next: Particle[] = [];
