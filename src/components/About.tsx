@@ -70,7 +70,7 @@ export default function About() {
             if (item.kind === "photo") {
               return (
                 <figure key={`p-${i}`} className="pile-item" style={style} tabIndex={0}>
-                  <div className="rounded-[var(--radius-soft)] border border-line bg-shell p-2.5 pb-3 shadow-soft">
+                  <div className="rounded-[var(--radius-soft)] border border-hair bg-panel p-2.5 pb-3 shadow-soft">
                     <Image
                       src={item.src}
                       alt={item.alt}
@@ -79,7 +79,7 @@ export default function About() {
                       className="block h-auto w-full rounded-[calc(var(--radius-soft)-0.5rem)]"
                     />
                     {item.caption && (
-                      <figcaption className="font-script mt-2 text-center text-base text-muted">
+                      <figcaption className="font-script mt-2 text-center text-base text-dim">
                         {item.caption}
                       </figcaption>
                     )}
@@ -91,9 +91,9 @@ export default function About() {
             if (item.kind === "fact") {
               return (
                 <div key={`f-${i}`} className="pile-item" style={style} tabIndex={0}>
-                  <div className="rounded-[var(--radius-soft)] border border-line bg-shell px-5 py-4 shadow-soft">
-                    <p className="chrome text-xs text-muted">{item.label}</p>
-                    <p className="mt-1 text-[1.05rem] leading-snug text-ink/85">
+                  <div className="rounded-[var(--radius-soft)] border border-hair bg-panel px-5 py-4 shadow-soft">
+                    <p className="chrome text-xs text-dim">{item.label}</p>
+                    <p className="mt-1 text-[1.05rem] leading-snug text-chalk/85">
                       {item.value}
                     </p>
                   </div>
@@ -103,11 +103,11 @@ export default function About() {
 
             return (
               <div key={`n-${i}`} className="pile-item" style={style} tabIndex={0}>
-                <div className="flex gap-3 rounded-[var(--radius-soft)] border border-line bg-shell px-5 py-4 shadow-soft">
-                  <span className="font-script text-xl leading-none text-navy/70">
+                <div className="flex gap-3 rounded-[var(--radius-soft)] border border-hair bg-panel px-5 py-4 shadow-soft">
+                  <span className="font-script text-xl leading-none text-red/70">
                     {item.index}
                   </span>
-                  <span className="leading-relaxed text-ink/80">{item.text}</span>
+                  <span className="leading-relaxed text-chalk/80">{item.text}</span>
                 </div>
               </div>
             );

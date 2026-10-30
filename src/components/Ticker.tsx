@@ -7,15 +7,15 @@ export default function Ticker() {
   const run = [...tickerItems, ...tickerItems];
 
   return (
-    <div className="overflow-hidden border-y border-line/70 bg-mist/40 py-3">
+    <div className="overflow-hidden border-y border-hair/70 bg-veil/40 py-3">
       <div className="flex w-max animate-drift">
         {run.map((item, i) => (
           <span
             key={i}
-            className="chrome flex items-center whitespace-nowrap px-5 text-sm text-muted"
+            className="chrome flex items-center whitespace-nowrap px-5 text-sm text-dim"
           >
             {item}
-            <span className="ml-5 text-navy/50">·</span>
+            <span className="ml-5 text-red/50">·</span>
           </span>
         ))}
       </div>

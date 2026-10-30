@@ -117,9 +117,9 @@ export default function Projects() {
               onClick={() => setActive(project)}
               aria-label={`${project.title} — open details`}
               aria-haspopup="dialog"
-              className="group block cursor-pointer overflow-hidden rounded-[var(--radius-soft)] border border-line bg-shell text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-navy/45 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="group block cursor-pointer overflow-hidden rounded-[var(--radius-soft)] border border-hair bg-panel text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-red/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-mist/50">
+              <div className="relative aspect-[4/3] overflow-hidden bg-veil/50">
                 <Media
                   src={project.cover}
                   alt={`${project.title} preview`}
@@ -131,23 +131,23 @@ export default function Projects() {
               <div className="p-6">
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-2xl">{project.title}</h3>
-                  <span className="chrome shrink-0 text-sm text-muted">{project.year}</span>
+                  <span className="chrome shrink-0 text-sm text-dim">{project.year}</span>
                 </div>
 
-                <p className="mt-2 leading-relaxed text-ink/75">{project.blurb}</p>
+                <p className="mt-2 leading-relaxed text-chalk/75">{project.blurb}</p>
 
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="chrome rounded-full bg-mist/60 px-3 py-1 text-xs text-ink/70"
+                      className="chrome rounded-full bg-veil/60 px-3 py-1 text-xs text-chalk/70"
                     >
                       {tag}
                     </li>
                   ))}
                 </ul>
 
-                <span className="chrome mt-5 inline-block text-sm text-navy opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="chrome mt-5 inline-block text-sm text-red opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   have a closer look →
                 </span>
               </div>
@@ -175,22 +175,22 @@ function Detail({
       role="dialog"
       aria-modal="true"
       aria-label={project.title}
-      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-ink/25 p-3 backdrop-blur-sm sm:p-8"
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-chalk/25 p-3 backdrop-blur-sm sm:p-8"
       onClick={onClose}
     >
       <div
-        className="animate-rise w-full max-w-2xl overflow-hidden rounded-[var(--radius-soft)] border border-line bg-shell shadow-lift"
+        className="animate-rise w-full max-w-2xl overflow-hidden rounded-[var(--radius-soft)] border border-hair bg-panel shadow-lift"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 flex items-center justify-between gap-4 border-b border-line bg-shell/95 px-6 py-4 backdrop-blur-sm">
-          <span className="chrome text-sm text-muted">
+        <div className="sticky top-0 flex items-center justify-between gap-4 border-b border-hair bg-panel/95 px-6 py-4 backdrop-blur-sm">
+          <span className="chrome text-sm text-dim">
             {project.role} · {project.year}
           </span>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="chrome rounded-full px-3.5 py-1.5 text-sm text-muted transition-colors hover:bg-mist/70 hover:text-ink focus:outline-none focus-visible:bg-mist/70 focus-visible:text-ink"
+            className="chrome rounded-full px-3.5 py-1.5 text-sm text-dim transition-colors hover:bg-veil/70 hover:text-chalk focus:outline-none focus-visible:bg-veil/70 focus-visible:text-chalk"
           >
             close
           </button>
@@ -203,7 +203,7 @@ function Detail({
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="chrome rounded-full bg-mist/60 px-3 py-1 text-xs text-ink/70"
+                className="chrome rounded-full bg-veil/60 px-3 py-1 text-xs text-chalk/70"
               >
                 {tag}
               </li>
@@ -213,15 +213,15 @@ function Detail({
           <div className="mt-6 grid gap-6 sm:grid-cols-[1fr_auto] sm:gap-8">
             <div className="space-y-4">
               {project.description.map((paragraph, i) => (
-                <p key={i} className="leading-relaxed text-ink/80">
+                <p key={i} className="leading-relaxed text-chalk/80">
                   {paragraph}
                 </p>
               ))}
             </div>
 
             {project.links && project.links.length > 0 && (
-              <div className="sm:w-36 sm:shrink-0 sm:border-l sm:border-line sm:pl-6">
-                <p className="chrome text-xs text-muted">links</p>
+              <div className="sm:w-36 sm:shrink-0 sm:border-l sm:border-hair sm:pl-6">
+                <p className="chrome text-xs text-dim">links</p>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 sm:flex-col sm:gap-2">
                   {project.links.map((link) => (
                     <li key={link.label}>
@@ -229,7 +229,7 @@ function Detail({
                         href={link.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="chrome group/link inline-flex items-center gap-1 text-sm text-navy underline decoration-navy/25 underline-offset-4 transition-colors hover:decoration-navy"
+                        className="chrome group/link inline-flex items-center gap-1 text-sm text-red underline decoration-red/25 underline-offset-4 transition-colors hover:decoration-red"
                       >
                         {link.label}
                         <span
@@ -250,7 +250,7 @@ function Detail({
             {project.shots.map((shot, i) => (
               <div
                 key={i}
-                className="overflow-hidden rounded-[calc(var(--radius-soft)-0.3rem)] border border-line"
+                className="overflow-hidden rounded-[calc(var(--radius-soft)-0.3rem)] border border-hair"
               >
                 <Media
                   src={shot}

@@ -1,52 +1,188 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useRef } from "react";
 import { profile } from "@/content/site";
-import ParticleName from "./ParticleName";
+import Wordmark from "./Wordmark";
+
+/* Where the mark and the photo end up once the stage has played out. */
+const GUTTER = 24;
+const MARK_END_H = 26; // px cap-height of the small mark
+const PHOTO_END = 44; // px diameter of the avatar
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export default function Hero() {
+  const stageRef = useRef<HTMLElement>(null);
+  const markRef = useRef<HTMLDivElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
+  const metaRef = useRef<HTMLDivElement>(null);
+  const ruleRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const mark = markRef.current;
+    const photo = photoRef.current;
+    const meta = metaRef.current;
+    const rule = ruleRef.current;
+    if (!stage || !mark || !photo || !meta || !rule) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let target = 0;
+    let current = 0;
+    let raf = 0;
+    let markW = 0;
+    let markH = 0;
+
+    function measure() {
+      if (!mark) return;
+      // Measure untransformed, so the geometry below is stable.
+      mark.style.transform = "none";
+      const r = mark.getBoundingClientRect();
+      markW = r.width;
+      markH = r.height;
+    }
+
+    function apply(p: number) {
+      if (!mark || !photo || !meta || !rule) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      /* The mark: centred and oversized, shrinking into the top-left.
+         Only transform changes, so none of this triggers layout. */
+      const endScale = markH ? MARK_END_H / markH : 0.12;
+      const s = lerp(1, endScale, p);
+      const x0 = (vw - markW) / 2;
+      const y0 = vh * 0.07 - markH * 0.16; // clipped by the top edge
+      const x = lerp(x0, GUTTER, p);
+      const y = lerp(y0, GUTTER * 0.7, p);
+      mark.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+
+      /* The red advances across the name as the mark shrinks, so the small
+         header mark ends up almost entirely red. Reverses on the way up. */
+      mark.style.setProperty("--mark-break", `${lerp(55, 10, p).toFixed(1)}%`);
+
+      /* The photo: centre plate to a circular avatar, top-right. It starts
+         a beat later so the two do not move in lockstep. */
+      const pp = Math.max(0, (p - 0.12) / 0.88);
+      const bigW = Math.min(vw * 0.46, 420);
+      const ps = lerp(1, PHOTO_END / bigW, pp);
+      const px0 = (vw - bigW) / 2;
+      const py0 = vh * 0.3;
+      const px = lerp(px0, vw - GUTTER - PHOTO_END, pp);
+      const py = lerp(py0, GUTTER * 0.7, pp);
+      photo.style.transform = `translate(${px}px, ${py}px) scale(${ps})`;
+      photo.style.borderRadius = `${lerp(4, bigW / 2, pp)}px`;
+
+      // Corner credits release outward as they stop being the headline.
+      meta.style.opacity = String(Math.max(0, 1 - p * 2.1));
+      meta.style.transform = `translateY(${p * 26}px)`;
+
+      // The rule that fixes the shrunken mark as a header.
+      rule.style.transform = `scaleX(${Math.max(0, (p - 0.55) / 0.45)})`;
+    }
+
+    function frame() {
+      current += (target - current) * (reduced ? 1 : 0.12);
+      if (Math.abs(target - current) < 0.0005) current = target;
+      apply(current);
+      raf = requestAnimationFrame(frame);
+    }
+
+    function onScroll() {
+      const travel = stage!.offsetHeight - window.innerHeight;
+      target = travel > 0 ? Math.min(1, Math.max(0, window.scrollY / travel)) : 0;
+    }
+
+    function onResize() {
+      measure();
+      onScroll();
+      apply(current);
+    }
+
+    measure();
+    onScroll();
+    current = target;
+    apply(current);
+    raf = requestAnimationFrame(frame);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    document.fonts?.ready.then(onResize);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
   return (
-    <section id="top" className="px-5 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-20">
-      <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1.15fr_0.85fr]">
-        <div className="animate-rise">
+    <section ref={stageRef} id="top" className="relative h-[220vh]">
+      <div className="sticky top-0 h-screen overflow-hidden">
+        {/* Grain filter for the mark. Lives here so it loads with the hero. */}
+        <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0">
+          <filter id="mark-grain" x="-6%" y="-20%" width="112%" height="140%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.9 0.65"
+              numOctaves="3"
+              seed="7"
+              result="noise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="3.2"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </svg>
 
-          <h1 className="mt-1 max-w-[32rem]">
-            <ParticleName text={profile.name} />
-          </h1>
-
-          <p className="chrome mt-4 text-lg text-muted">
-            {profile.role}
-          </p>
-
-          <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-ink/80">
-            {profile.blurb}
-          </p>
-
-          <ul className="mt-8 flex flex-wrap gap-2.5">
-            {profile.socials.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="chrome inline-block rounded-full border border-line bg-shell px-5 py-2.5 text-sm text-ink/85 shadow-soft transition-all hover:-translate-y-0.5 hover:border-navy/35 hover:text-navy hover:shadow-lift"
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div
+          ref={markRef}
+          className="absolute left-0 top-0 z-20 origin-top-left will-change-transform"
+        >
+          <Wordmark
+            text={profile.name}
+            className="text-[17vw] sm:text-[16vw]"
+          />
         </div>
 
-        {/* Photo, tilted like something pinned to a corkboard. */}
-        <div className="animate-rise relative mx-auto w-full max-w-xs md:max-w-none">
-          <div className="rotate-[-2.5deg] rounded-[var(--radius-soft)] transition-transform duration-500 hover:rotate-0">
-            <Image
-              src="/headshot.jpg"
-              alt={profile.name}
-              width={1187}
-              height={1200}
-              priority
-              className="block h-auto w-full rounded-[calc(var(--radius-soft)-0.4rem)]"
-            />
+        <div
+          ref={photoRef}
+          data-light="red"
+          className="absolute left-0 top-0 z-10 w-[min(46vw,420px)] origin-top-left overflow-hidden will-change-transform"
+        >
+          {/* Graded to monochrome so vermillion stays the only colour, and
+              vignetted at the edges so the plate sits in the dark. */}
+          <img
+            src="/headshot.jpg"
+            alt={profile.name}
+            className="block aspect-square w-full object-cover contrast-[1.06] saturate-[1.05] brightness-[0.97]"
+            style={{
+              maskImage:
+                "radial-gradient(130% 115% at 50% 42%, #000 52%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(130% 115% at 50% 42%, #000 52%, transparent 100%)",
+            }}
+          />
+        </div>
+
+        <div
+          ref={ruleRef}
+          className="absolute left-0 right-0 top-[58px] z-20 h-px origin-left bg-hair"
+          style={{ transform: "scaleX(0)" }}
+        />
+
+        {/* Corner credits, as on a title card. */}
+        <div ref={metaRef} className="absolute inset-0 z-20">
+          <span className="chrome absolute bottom-6 left-6 rounded-full border border-hair px-3 py-1.5 text-[0.62rem] text-dim">
+            {profile.role}
+          </span>
+          <div className="chrome absolute bottom-6 right-6 text-right text-[0.62rem] leading-relaxed text-dim">
+            {profile.blurb}
           </div>
         </div>
       </div>

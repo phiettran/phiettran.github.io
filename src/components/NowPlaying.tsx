@@ -141,10 +141,10 @@ export default function NowPlaying({
 
   const card = (
     <div className="tech-card px-4 py-3.5">
-      {/* status line */}
+      {/* status hair */}
       <div className="flex items-center gap-2">
         <SpotifyGlyph className="h-3.5 w-3.5 shrink-0 text-spotify" />
-        <p className="chrome text-[0.7rem] tracking-wide text-muted">
+        <p className="chrome text-[0.7rem] tracking-wide text-dim">
           {track.isPlaying
             ? "now playing"
             : track.playedAt
@@ -162,27 +162,27 @@ export default function NowPlaying({
         {track.albumArt && (
           /* Plain <img>: the host is Spotify's CDN, which changes per track,
              and next/image is unoptimized in this export anyway. */
-          // eslint-disable-next-line @next/next/no-img-element
+          // eslint-disable-next-hair @next/next/no-img-element
           <img
             src={track.albumArt}
             alt={track.album ? `${track.album} cover art` : ""}
             width={240}
             height={240}
             loading="lazy"
-            className="h-[5.25rem] w-[5.25rem] shrink-0 rounded-[3px] border border-line object-cover"
+            className="h-[5.25rem] w-[5.25rem] shrink-0 rounded-[3px] border border-hair object-cover"
           />
         )}
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[1.02rem] leading-snug font-medium text-ink">
+          <p className="truncate text-[1.02rem] leading-snug font-medium text-chalk">
             {track.title}
           </p>
-          <p className="truncate text-[0.85rem] leading-snug text-muted">
+          <p className="truncate text-[0.85rem] leading-snug text-dim">
             {track.artist}
           </p>
-          {/* Album and runtime share a line — on two they left the card
+          {/* Album and runtime share a hair — on two they left the card
               looking half-empty. */}
-          <p className="chrome truncate text-[0.7rem] text-steel">
+          <p className="chrome truncate text-[0.7rem] text-ash">
             {[track.album !== track.title ? track.album : null,
               !track.isPlaying && track.durationMs ? clock(track.durationMs) : null]
               .filter(Boolean)
@@ -194,7 +194,7 @@ export default function NowPlaying({
             a transport control. Nothing here can drive my playback, and a
             button that pretended to would be a dead control. */}
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-cream transition-transform duration-300 group-hover:scale-110"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red text-ground transition-transform duration-300 group-hover:scale-110"
           title={track.isPlaying ? "play on spotify" : "open on spotify"}
         >
           <svg viewBox="0 0 24 24" className="ml-0.5 h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
@@ -212,12 +212,12 @@ export default function NowPlaying({
               <span
                 key={i}
                 className={`h-2 flex-1 rounded-[1px] transition-colors duration-300 ${
-                  i < lit ? "bg-spotify" : "bg-mist"
+                  i < lit ? "bg-spotify" : "bg-veil"
                 }`}
               />
             ))}
           </div>
-          <div className="mt-1.5 flex justify-between font-mono text-[0.68rem] tabular-nums text-steel">
+          <div className="mt-1.5 flex justify-between font-mono text-[0.68rem] tabular-nums text-ash">
             <span>{clock(elapsed)}</span>
             <span>{clock(track.durationMs)}</span>
           </div>
@@ -240,7 +240,7 @@ export default function NowPlaying({
         href={track.url}
         target="_blank"
         rel="noreferrer"
-        className="group block rounded-[3px] outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+        className="group block rounded-[3px] outline-none focus-visible:ring-2 focus-visible:ring-red/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
         aria-label={`${track.title} by ${track.artist} — open on Spotify`}
       >
         {card}

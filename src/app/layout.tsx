@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, DM_Sans, Kalam } from "next/font/google";
+import { Jost, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/site";
+import Atmosphere from "@/components/Atmosphere";
 
-const spaceGrotesk = Space_Grotesk({
+/* Display face. Moonscape is commercial and not on Google Fonts, so this
+   Didone stands in at the same extreme thick/thin contrast. To swap in the
+   real thing: drop the file in public/fonts/, add an @font-face block in
+   globals.css naming it "Moonscape", and point --font-display at it. */
+const display = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-grotesk",
+  weight: ["700", "800", "900"],
+  variable: "--font-display-face",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+/* Jost stands in for Futura, the face film credits have used for decades. */
+const jost = Jost({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-dmsans",
-  display: "swap",
-});
-
-const kalam = Kalam({
-  subsets: ["latin"],
-  weight: ["700"],
-  variable: "--font-hand",
+  weight: ["300", "400", "500"],
+  variable: "--font-jost",
   display: "swap",
 });
 
@@ -33,11 +32,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${dmSans.variable} ${kalam.variable}`}
-    >
-      <body className="bg-cream text-ink antialiased">{children}</body>
+    <html lang="en" className={`${jost.variable} ${display.variable}`}>
+      <body className="bg-ground text-chalk antialiased">
+        <Atmosphere />
+        {children}
+      </body>
     </html>
   );
 }

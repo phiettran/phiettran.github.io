@@ -1,90 +1,181 @@
 @import "tailwindcss";
 
+/* Moonscape Demo covers letters only — no digits, comma, period or @ —
+   so it is reserved for the name. Everything else is set in Jost, and the
+   Didone below catches any glyph Moonscape does not carry. */
+@font-face {
+  font-family: "Moonscape";
+  src: url("/fonts/moonscape.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Layout concept: a title card. Near-black ground, one hot red, and a
+   single light source that follows the cursor through drifting mist. */
+
 @theme {
-  /* Soft, cool-neutral palette led by a deep navy. Nothing is pure
-     black or pure white; the warmth is dialled back, not removed. */
-  --color-cream: #f6f5f2;
-  --color-shell: #fdfdfc;
-  --color-ink: #22314a;
-  --color-muted: #5f6e88;
-  --color-line: #e4e6ea;
-  --color-navy: #37547f;
-  --color-steel: #7d93b0;
-  --color-mist: #e6ecf4;
-  --color-spotify: #1db954;
+  --color-ground: #0a0908;   /* warm-biased near-black, never pure */
+  --color-panel: #141211;    /* a surface lifted just off the ground */
+  --color-chalk: #f2ede4;    /* lettering and body */
+  --color-dim: #8e8780;      /* metadata, credits */
+  --color-ash: #5b5651;      /* the quietest readable value */
+  --color-hair: #2a2724;     /* hairline rules */
+  --color-red: #d92b1e;      /* the only colour on the site */
+  --color-red-deep: #b51f15;
+  --color-veil: #1c1917;
 
-  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
-  --font-script: var(--font-hand), "Bradley Hand";
+  --font-credit: var(--font-jost), "Futura", "Avenir Next", sans-serif;
+  --font-display: "Moonscape", var(--font-display-face), "Didot", serif;
 
-  --radius-soft: 1.25rem;
+  --radius-soft: 0.5rem;
 
-  --animate-drift: drift 26s linear infinite;
-  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 
-  @keyframes drift {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 }
 
-/* Soft, diffuse elevation — the opposite of the old hard offset shadow. */
-@utility shadow-soft {
-  box-shadow: 0 1px 2px rgb(61 52 44 / 0.04), 0 8px 24px rgb(61 52 44 / 0.06);
-}
-@utility shadow-lift {
-  box-shadow: 0 2px 4px rgb(61 52 44 / 0.05), 0 18px 40px rgb(61 52 44 / 0.1);
+/* Film credits: wide-tracked caps at small sizes. */
+@utility chrome {
+  font-family: var(--font-credit);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 500;
 }
 
-/* Chrome — nav, labels, tags, buttons — is lowercase by rule.
-   Body prose is left alone so acronyms like UCLA survive. */
-@utility chrome {
-  font-family: var(--font-body);
-  text-transform: lowercase;
-  letter-spacing: 0.01em;
+@utility hairline {
+  border-color: var(--color-hair);
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
-  scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  background: var(--color-ground);
 }
 
 body {
-  background-color: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-body);
+  background: var(--color-ground);
+  color: var(--color-chalk);
+  font-family: var(--font-credit);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
-  font-family: var(--font-display);
-  text-transform: lowercase;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-family: var(--font-credit);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
-/* Very faint paper warmth. Much softer than the brutalist grain. */
+/* Film stock: fine grain over everything, plus a corner vignette.
+   Both sit above the page and ignore the pointer. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 60;
   pointer-events: none;
-  opacity: 0.13;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 85% at 50% 45%,
+    transparent 40%,
+    rgb(0 0 0 / 0.55) 100%
+  );
 }
 
 ::selection {
-  background: var(--color-mist);
-  color: var(--color-ink);
+  background: var(--color-red);
+  color: var(--color-chalk);
+}
+
+/* ---- The wordmark ---- */
+
+.mark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.78;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+
+  /* The hard cream/red break is painted behind and clipped to the glyphs. */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* Ragged edges, then bloom. Order matters: rough it up, then light it. */
+  filter: url(#mark-grain)
+    drop-shadow(0 0 18px rgb(242 237 228 / 0.18))
+    drop-shadow(0 0 60px rgb(217 43 30 / 0.12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark { filter: drop-shadow(0 0 18px rgb(242 237 228 / 0.18)); }
+}
+
+/* ---- The cursor light, and the mist it moves through ---- */
+
+.has-light,
+.has-light * {
+  cursor: none;
+}
+
+.light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1px solid rgb(242 237 228 / 0.9);
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  box-shadow:
+    0 0 10px 2px rgb(242 237 228 / 0.28),
+    0 0 36px 10px rgb(242 237 228 / 0.1);
+  transition: width 0.3s ease, height 0.3s ease, margin 0.3s ease,
+    border-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Over anything interactive the same light opens up rather than
+   swapping for a different shape. */
+.light[data-over="link"] {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-color: rgb(242 237 228 / 0.45);
+}
+
+.light[data-over="red"] {
+  border-color: rgb(217 43 30 / 0.95);
+  box-shadow:
+    0 0 12px 2px rgb(217 43 30 / 0.35),
+    0 0 44px 12px rgb(217 43 30 / 0.12);
+}
+
+.mist {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.85;
 }
 
 /* ---- About: a loose pile of cards and photos ---- */
@@ -109,18 +200,14 @@ body::after {
   outline: none;
 }
 
-/* Overlapping text is only readable if you can pull one card out of the
-   stack, so hovering or tabbing to a card straightens it and lifts it clear. */
 .pile-item:hover,
 .pile-item:focus-visible,
 .pile-item:focus-within {
   transform: rotate(0deg) translateY(-6px) scale(1.03);
   z-index: 60;
-  filter: drop-shadow(0 18px 34px rgb(34 49 74 / 0.16));
+  filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.65));
 }
 
-/* Narrow screens get a gentler, mostly-vertical stack — a full scatter is
-   unreadable at phone width. */
 @media (max-width: 640px) {
   .pile-item {
     width: 100% !important;
@@ -132,98 +219,7 @@ body::after {
   .pile-item:nth-child(even) { --rot: 1.4deg; }
 }
 
-/* ---- Now playing: a "techy" frame, tuned to the particle name ----
-   No soft shadow. The card sits on the same dot grid the name is
-   rasterised into, inside a hairline rule with HUD corner brackets that
-   sharpen on hover — crisp edges instead of diffuse elevation. */
-
-.tech-card {
-  position: relative;
-  border-radius: 3px;
-  border: 1px solid var(--color-line);
-  background-color: var(--color-shell);
-  background-image: radial-gradient(rgb(125 147 176 / 0.17) 0.5px, transparent 0.5px);
-  background-size: 6px 6px;
-  transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-/* Two opposite corners, not four — a frame, not a box. */
-.tech-card::before,
-.tech-card::after {
-  content: "";
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  opacity: 0.45;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-.tech-card::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1.5px solid var(--color-navy);
-  border-left: 1.5px solid var(--color-navy);
-}
-.tech-card::after {
-  right: -1px;
-  bottom: -1px;
-  border-right: 1.5px solid var(--color-navy);
-  border-bottom: 1.5px solid var(--color-navy);
-}
-
-.group:hover .tech-card,
-.group:focus-visible .tech-card {
-  border-color: var(--color-steel);
-}
-.group:hover .tech-card::before,
-.group:hover .tech-card::after,
-.group:focus-visible .tech-card::before,
-.group:focus-visible .tech-card::after {
-  opacity: 1;
-}
-
-/* ---- Now playing: three bars that bounce while music is playing ---- */
-
-.eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 0.75rem;
-  width: 0.8rem;
-}
-
-.eq i {
-  flex: 1;
-  border-radius: 1px;
-  background: var(--color-spotify);
-  transform-origin: bottom;
-  animation: eq-bounce 900ms ease-in-out infinite;
-}
-
-/* Staggered so the three bars never move as one block. */
-.eq i:nth-child(2) { animation-delay: 180ms; animation-duration: 1150ms; }
-.eq i:nth-child(3) { animation-delay: 360ms; animation-duration: 780ms; }
-
-@keyframes eq-bounce {
-  0%, 100% { height: 30%; }
-  50%      { height: 100%; }
-}
-
-/* With motion reduced the bars would freeze mid-keyframe at whatever
-   height they happened to hold, which reads as broken. Pin them flat. */
-@media (prefers-reduced-motion: reduce) {
-  .eq i { height: 60%; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pile-item { transition: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  .light { transition: none; }
 }

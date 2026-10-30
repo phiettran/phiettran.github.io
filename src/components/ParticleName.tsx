@@ -47,8 +47,8 @@ export default function ParticleName({
 
     const styles = getComputedStyle(wrap);
     const rootStyles = getComputedStyle(document.documentElement);
-    const inkColor = rootStyles.getPropertyValue("--color-ink").trim() || "#22314a";
-    const navyColor = rootStyles.getPropertyValue("--color-navy").trim() || "#37547f";
+    const inkColor = rootStyles.getPropertyValue("--color-chalk").trim() || "#22314a";
+    const navyColor = rootStyles.getPropertyValue("--color-red").trim() || "#37547f";
 
     /* Rasterise the name once, then keep only the inked pixels as particles.
        Sampling the real font means the letterforms are always correct. */
