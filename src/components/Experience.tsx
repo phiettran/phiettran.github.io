@@ -78,16 +78,41 @@ export default function Experience() {
                   </ul>
                 </details>
 
-                <ul className="mt-5 flex flex-wrap gap-1.5">
-                  {job.stack.map((t) => (
-                    <li
-                      key={t}
-                      className="chrome rounded-[3px] border border-hair bg-veil px-2 py-0.5 text-[0.68rem] text-dim"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {job.stack.map((t) => (
+                      <li
+                        key={t}
+                        className="chrome rounded-[3px] border border-hair bg-veil px-2 py-0.5 text-[0.68rem] text-dim"
+                      >
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {job.links && job.links.length > 0 && (
+                    <ul className="flex flex-wrap gap-4">
+                      {job.links.map((link) => (
+                        <li key={link.href}>
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="chrome group/link inline-flex items-center gap-1 text-xs text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                          >
+                            {link.label}
+                            <span
+                              aria-hidden="true"
+                              className="transition-transform group-hover/link:translate-x-0.5"
+                            >
+                              ↗
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </article>
             </li>
           ))}

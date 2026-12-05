@@ -99,7 +99,12 @@ export default function Hero() {
       const dock = Math.max(0, (p - 0.55) / 0.45);
       rule.style.transform = `translateX(-50%) scaleX(${dock})`;
       rule.style.opacity = String(dock);
-      if (band) band.style.opacity = String(dock * 0.96);
+      if (band) {
+        band.style.opacity = String(dock * 0.96);
+        /* Once the header bar is visible it is solid to the mouse, so the
+           page scrolling underneath can't be hovered or clicked through it. */
+        band.style.pointerEvents = dock > 0.5 ? "auto" : "none";
+      }
     }
 
     function frame() {

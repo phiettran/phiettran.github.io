@@ -226,48 +226,35 @@ body::before {
   cursor: none;
 }
 
+/* The cursor: a plain glowing cross. Atmosphere.tsx moves it with an
+   inline transform, so the hover growth uses `scale`, which composes with
+   that transform instead of overwriting it. */
 .light {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 70;
-  width: 16px;
-  height: 16px;
-  margin: -8px 0 0 -8px;
-  border: 1px solid rgb(228 233 239 / 0.75);
-  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  margin: -6.5px 0 0 -6.5px;
   pointer-events: none;
-  mix-blend-mode: screen;
-  box-shadow: 0 0 12px 1px rgb(94 234 212 / 0.25);
-  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease,
-    border-color 0.25s ease, border-radius 0.25s ease, opacity 0.3s ease;
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.35));
+  transition: scale 0.2s ease, opacity 0.3s ease;
 }
 
 .light::before,
 .light::after {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 50%;
-  background: rgb(94 234 212 / 0.9);
+  background: rgb(240 244 248 / 0.95);
 }
-.light::before { width: 1px; height: 4px; margin: -2px 0 0 -0.5px; }
-.light::after { width: 4px; height: 1px; margin: -0.5px 0 0 -2px; }
+.light::before { left: 6px; top: 0; width: 1px; height: 13px; }
+.light::after { left: 0; top: 6px; width: 13px; height: 1px; }
 
-/* Over anything interactive the ring opens into a square target. */
-.light[data-over="link"] {
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  border-radius: 4px;
-  border-color: rgb(94 234 212 / 0.7);
-}
-
+/* Over anything clickable the cross grows a little. */
+.light[data-over="link"],
 .light[data-over="accent"] {
-  border-color: rgb(94 234 212 / 0.95);
-  box-shadow:
-    0 0 14px 2px rgb(94 234 212 / 0.35),
-    0 0 42px 12px rgb(94 234 212 / 0.12);
+  scale: 1.45;
 }
 
 .mist {

@@ -42,6 +42,8 @@ export type Experience = {
   details: string[];
   stack: string[];
   stats?: Stat[];
+  /* Optional. Shown as small links at the bottom of the entry. */
+  links?: { label: string; href: string }[];
 };
 
 /* Newest first. */
@@ -63,25 +65,27 @@ export const experience: Experience[] = [
     stack: ["python", "opencv", "numpy", "usb serial", "g-code", "ble mesh"],
   },
   {
-    org: "amazon · search ml infrastructure",
-    role: "software development engineer intern",
-    period: "jun – sep 2026",
-    location: "palo alto",
+    org: "end overdose · datares consulting",
+    role: "consulting project lead · team of 4",
+    period: "aug – nov 2026",
+    location: "los angeles",
     summary:
-      "built a two-stage validation library that checks search-model outputs before they reach online experiments: fast deterministic schema and catalog checks first, then an llm-as-a-judge that scores whether each answer is grounded and faithful to the query.",
+      "led a four-person datares team building a scheduling workspace and google sheets auto-fill that drafts volunteer schedules for end overdose's multi-day festival events (setup, booth coverage, cleanup). i worked with end overdose's coo to turn how they schedule into rules the software enforces.",
     impact:
-      "it ran in production inside the team's offline evaluation workflow. scientists and ml engineers used its reports instead of spreadsheet spot checks, and a full run, including human review, takes about 40–60 minutes.",
+      "drafting a schedule for 40–50 volunteers went from about 20 minutes to 1–2, while staff stay in control: preview, alternate drafts, undo, and any manual assignment is preserved.",
     details: [
-      "stage 1: pydantic and regex/json-schema checks catch formatting, truncation, schema and invalid-id errors before paying for a judge call (about 15–20% of outputs on early fine-tuning checkpoints)",
-      "stage 2: amazon bedrock judge with groundedness and query-faithfulness rubrics, run by async python workers (asyncio + boto3) with retries and dynamodb hash caching for repeated evaluations",
-      "per-query diagnostics written as parquet to s3 (pandas/pyarrow) and sliced with athena sql; operational metrics in cloudwatch; an automated pass/fail quality gate at the end",
-      "calibrated against 500 human-labeled queries: about 90% pass/fail agreement",
+      "solver: greedy start (most-constrained shift first) improved by simulated annealing with add/remove/replace/swap/chain moves; deterministic per seed",
+      "hard rules are never broken (availability, can't-work conflicts, no overlaps, daily hour and shift caps); soft goals are weighted (minimum and ideal coverage, experienced volunteers, carpools together, even hours with late shifts weighted extra)",
+      "overnight shifts count toward the festival day before them, so a 00:30 cleanup lands on the right day's limits",
+      "rule-based parser turns free-text form answers into availability windows, matches carpool names to the roster, and flags anything ambiguous for staff",
+      "suggests replacements for last-minute cancellations, showing added hours or carpool splits; 59 automated tests",
     ],
-    stack: ["python", "bedrock", "asyncio", "dynamodb", "s3", "athena", "pyarrow"],
+    stack: ["javascript", "apps script", "google sheets", "node.js"],
     stats: [
-      { value: "~10k", label: "queries per run" },
-      { value: "~90%", label: "agreement w/ human labels" },
+      { value: "20 → 1–2 min", label: "per schedule draft" },
+      { value: "59", label: "automated tests" },
     ],
+    links: [{ label: "live demo", href: "https://end-overdose-scheduler.vercel.app/" }],
   },
   {
     org: "sonny (shop online new york)",
@@ -104,7 +108,7 @@ export const experience: Experience[] = [
     period: "feb 2026 – now",
     location: "los angeles",
     summary:
-      "run datalearn, datares's teaching program: i write the curriculum and assignments and lecture python, pandas/numpy, visualization and intro machine learning. i also lead consulting and research projects (see end overdose, ucla dentistry and the youtube study below).",
+      "run datalearn, datares's teaching program: i write the curriculum and assignments and lecture python, pandas/numpy, visualization and intro machine learning. i also lead consulting and research projects (end overdose above; ucla dentistry and the youtube study under projects).",
     impact:
       "100+ students attend each quarter, and the course is many members' first hands-on contact with a real data workflow.",
     details: [
@@ -163,32 +167,6 @@ export const projects: Project[] = [
       { value: "76.7%", label: "held-out string accuracy" },
       { value: "−70%", label: "extra notes" },
       { value: "43.7s → 2.1s", label: "per 30 s clip" },
-    ],
-  },
-  {
-    slug: "end-overdose-scheduler",
-    title: "end overdose scheduler",
-    blurb: "volunteer shift scheduling with simulated annealing",
-    year: "2026",
-    role: "project lead · team of 4",
-    tags: ["javascript", "apps script", "google sheets", "node.js"],
-    cover: "/projects/end-overdose-schedule.png",
-    shots: ["/projects/end-overdose-schedule.png", "/projects/end-overdose-grid.png"],
-    links: [{ label: "live demo", href: "https://end-overdose-scheduler.vercel.app/" }],
-    summary:
-      "a scheduling workspace and google sheets auto-fill that drafts volunteer schedules for end overdose's multi-day festival events (setup, booth coverage, cleanup). built through datares consulting, working with end overdose's coo on the rules.",
-    impact:
-      "drafting a schedule for 40–50 volunteers went from about 20 minutes to 1–2, while staff stay in control: preview, alternate drafts, undo, and any manual assignment is preserved.",
-    details: [
-      "solver: greedy start (most-constrained shift first) improved by simulated annealing with add/remove/replace/swap/chain moves; deterministic per seed",
-      "hard rules are never broken (availability, can't-work conflicts, no overlaps, daily hour and shift caps); soft goals are weighted (minimum and ideal coverage, experienced volunteers, carpools together, even hours with late shifts weighted extra)",
-      "overnight shifts count toward the festival day before them, so a 00:30 cleanup lands on the right day's limits",
-      "rule-based parser turns free-text form answers into availability windows, matches carpool names to the roster, and flags anything ambiguous for staff",
-      "suggests replacements for last-minute cancellations, showing added hours or carpool splits; 59 automated tests",
-    ],
-    stats: [
-      { value: "20 → 1–2 min", label: "per schedule draft" },
-      { value: "59", label: "automated tests" },
     ],
   },
   {
@@ -252,25 +230,6 @@ export const projects: Project[] = [
       "team pipeline: orientation fix, resize and re-encode without exif data, resolution and lighting checks, then the team's yolo11s model via onnx runtime",
     ],
     stats: [{ value: "19/20", label: "heavy blur flagged, 0 good photos lost" }],
-  },
-  {
-    slug: "studysearcher",
-    title: "studysearcher",
-    blurb: "full-stack app to find study buddies",
-    year: "2025",
-    role: "team of 4",
-    tags: ["react", "node.js", "express", "postgresql", "socket.io"],
-    cover: "/projects/studysearcher.mp4",
-    shots: ["/projects/studysearcher.mp4"],
-    summary:
-      "a pern study-partner platform with profiles, matching by shared availability, real-time messaging and moderation.",
-    impact:
-      "finding someone in your class who is free when you are is surprisingly hard; matching on overlapping schedules makes it one click.",
-    details: [
-      "sql interval-overlap matching that pairs students by shared availability",
-      "socket.io messaging with a conversation-open api that dedupes 1:1 chats and checks block lists",
-      "transactional two-way blocking with cascading conversation deletion, covered by playwright e2e tests",
-    ],
   },
   {
     slug: "blackhole",

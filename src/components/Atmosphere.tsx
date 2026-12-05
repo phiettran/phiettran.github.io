@@ -95,27 +95,44 @@ export default function Atmosphere() {
     }
     raf = requestAnimationFrame(frame);
 
+    /* What the cursor is over decides its hover state. */
+    function retarget(el: Element | null) {
+      if (!light) return;
+      const interactive = el?.closest("a, button, [role='button'], input, textarea, summary");
+      const accent = el?.closest("[data-light='accent']");
+      light.dataset.over = accent ? "accent" : interactive ? "link" : "";
+    }
     function onMove(e: PointerEvent) {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
-      if (!light) return;
-      const el = e.target as HTMLElement | null;
-      const interactive = el?.closest("a, button, [role='button'], input, textarea");
-      const accent = el?.closest("[data-light='accent']");
-      light.dataset.over = accent ? "accent" : interactive ? "link" : "";
-      light.style.opacity = "1";
+      retarget(e.target as Element | null);
+      if (light) light.style.opacity = "1";
+    }
+    /* Scrolling moves the page under a still cursor, so re-check what is
+       under it; otherwise the hover state sticks to whatever was there
+       when the mouse last moved. */
+    let scrollQueued = false;
+    function onScroll() {
+      if (!fine || scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(() => {
+        scrollQueued = false;
+        retarget(document.elementFromPoint(pointer.x, pointer.y));
+      });
     }
     function onLeave() {
       if (light) light.style.opacity = "0";
     }
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", size);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", size);
       document.documentElement.classList.remove("has-light");
