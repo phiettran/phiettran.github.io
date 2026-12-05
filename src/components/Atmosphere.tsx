@@ -55,7 +55,6 @@ export default function Atmosphere() {
 
       eased.x += (pointer.x - eased.x) * (reduced ? 1 : 0.14);
       eased.y += (pointer.y - eased.y) * (reduced ? 1 : 0.14);
-      if (light) light.style.transform = `translate(${eased.x}px, ${eased.y}px)`;
 
       const w = canvas.width;
       const h = canvas.height;
@@ -105,6 +104,12 @@ export default function Atmosphere() {
     function onMove(e: PointerEvent) {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
+      /* The crosshair sits exactly on the pointer, with no easing: a cursor
+         that trails behind makes small targets miss. Only the glow lags. */
+      /* `translate`, not `transform`: the hover growth uses `scale`, and the
+         browser applies `scale` before `transform`, so a position in
+         `transform` would be scaled too and the cross would jump away. */
+      if (light) light.style.translate = `${e.clientX}px ${e.clientY}px`;
       retarget(e.target as Element | null);
       if (light) light.style.opacity = "1";
     }
