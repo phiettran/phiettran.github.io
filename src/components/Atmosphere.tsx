@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * One light source, and the air it moves through.
  *
  * The cursor is a small ring that trails the pointer; the mist is a
- * canvas of slow-drifting dark blobs that thin out near it. They are the
+ * canvas of slow-drifting faint haze, with a glow that travels with it. They are the
  * same idea, so they live in one component and share a frame loop.
  */
 export default function Atmosphere() {
@@ -69,28 +69,26 @@ export default function Atmosphere() {
         const r = b.r * Math.min(w, h);
 
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        g.addColorStop(0, "rgba(151,149,142,0.26)");
-        g.addColorStop(1, "rgba(151,149,142,0)");
+        g.addColorStop(0, "rgba(94,234,212,0.045)");
+        g.addColorStop(1, "rgba(94,234,212,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // The clearing the light carries: punch the mist back out around it.
+      // The light itself: a soft phosphor pool that travels with the cursor.
       if (fine) {
         const cx = eased.x * SCALE;
         const cy = eased.y * SCALE;
-        const r = 150 * SCALE;
+        const r = 170 * SCALE;
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        g.addColorStop(0, "rgba(0,0,0,1)");
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.globalCompositeOperation = "destination-out";
+        g.addColorStop(0, "rgba(94,234,212,0.09)");
+        g.addColorStop(1, "rgba(94,234,212,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalCompositeOperation = "source-over";
       }
 
       raf = requestAnimationFrame(frame);

@@ -17,6 +17,7 @@ Images go in `public/`. That is the whole system.
 | The paragraph under your name | `profile.blurb` |
 | The little pill on your photo | `profile.stamp` (empty string hides it) |
 | GitHub / LinkedIn / resume buttons | `profile.socials` |
+| Your work history | `experience` |
 | Your projects | `projects` |
 | The label/value table | `facts` |
 | The numbered one-liners | `trivia` |
@@ -39,32 +40,34 @@ socials: [
 `/resume.pdf` means the file `public/resume.pdf`. Drop the PDF there and the
 button works; until then that button 404s.
 
-### Your projects
+### Experience and projects
 
-Each project is one object in the `projects` array. Copy an existing one and
-edit it — order in the array is the order on the page.
+Both use the same three-part write-up, shown in this order on the page:
+
+- `summary`: what the work was, in a sentence or two
+- `impact`: why it matters
+- `details`: the technical points worth knowing, one string each (shown
+  under "under the hood")
+
+`stats` is optional: `{ value: "76.7%", label: "held-out string accuracy" }`.
+Keep the qualifier in the label. Order in each array is the order on the page.
 
 ```ts
 {
-  slug: "ampedai",                    // internal id, lowercase, no spaces
-  title: "ampedai",                   // shown on the card
+  slug: "fretlab",                    // internal id, lowercase, no spaces
+  title: "fretlab",
   blurb: "one line, shown on the card.",
   year: "2026",
-  role: "solo build",                 // or "team of 4", "research"
-  tags: ["typescript", "next.js"],    // small pills
-  cover: "/projects/ampedai.png",     // card preview, 4:3
-  shots: [                            // gallery inside the expanded view
-    "/projects/ampedai.png",
-    "/projects/ampedai-2.png",
-  ],
-  description: [                      // each string is its own paragraph
-    "what it is and what problem it solves.",
-    "what you built, and what was genuinely hard.",
-  ],
-  links: [
-    { label: "live demo", href: "https://..." },
-    { label: "source",    href: "https://github.com/..." },
-  ],
+  role: "solo",
+  tags: ["javascript", "tensorflow.js"],
+  summary: "what it is.",
+  impact: "why it matters.",
+  details: ["technical point", "another one"],
+  stats: [{ value: "76.7%", label: "held-out string accuracy" }],
+  cover: "/projects/fretlab-passage.png", // optional; without it the card
+                                          // draws a terminal panel from stats
+  shots: ["/projects/fretlab-tab.png"],   // optional gallery
+  links: [{ label: "live demo", href: "https://..." }],
 }
 ```
 
@@ -90,7 +93,7 @@ update `src`, `width` and `height` in `src/components/Hero.tsx` (around line
 
 ### Colours and fonts
 
-Colour tokens are at the top of `src/app/globals.css` under `@theme` —
-`--color-navy` re-keys the accent across the whole site in one edit. The three
-fonts are set in `src/app/layout.tsx`: Space Grotesk (headings), DM Sans
-(body), Kalam (the handwritten signature).
+Colour tokens are at the top of `src/app/globals.css` under `@theme`. `--color-accent`
+re-keys the teal accent across the whole site in one edit. Fonts are set in
+`src/app/layout.tsx`: Space Grotesk (headings and body) and JetBrains Mono
+(labels, dates, tags, command lines).

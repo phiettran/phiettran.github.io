@@ -10,47 +10,71 @@
   font-display: swap;
 }
 
-/* Layout concept: a title card. Near-black ground, one hot accent, and a
-   single light source that follows the cursor through drifting mist. */
+/* Layout concept: a terminal at night. Near-black ground, one phosphor
+   accent, monospace for everything that is metadata, and a single light
+   source that follows the cursor through faint drifting haze. */
 
 @theme {
-  --color-ground: #f4f3ef;   /* paper, warm-neutral, never pure white */
-  --color-panel: #fbfaf7;    /* a surface lifted off the paper */
-  --color-chalk: #1a1b1f;    /* ink: near-black with a blue bias */
-  --color-dim: #6b6d73;      /* metadata, credits */
-  --color-ash: #9b9da2;      /* the quietest readable value */
-  --color-hair: #dedcd6;     /* hairline rules */
-  --color-accent: #2b4c7e;   /* navy — the only colour on the site */
-  --color-accent-deep: #1f3a5f;
-  --color-veil: #e9e7e1;
+  --color-ground: #090b0e;   /* near-black with a blue bias */
+  --color-panel: #0f1318;    /* a surface lifted off the ground */
+  --color-chalk: #e4e9ef;    /* primary text */
+  --color-dim: #8d97a3;      /* metadata */
+  --color-ash: #5a636e;      /* the quietest readable value */
+  --color-hair: #1f262e;     /* hairline rules */
+  --color-accent: #5eead4;   /* phosphor teal — the only hue on the site */
+  --color-accent-deep: #2dd4bf;
+  --color-veil: #151a20;
+  --color-spotify: #1ed760;
 
-  --font-credit: var(--font-jost), "Futura", "Avenir Next", sans-serif;
+  --font-credit: var(--font-sans-face), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, "SF Mono", Menlo, monospace;
   --font-display: "Moonscape", var(--font-display-face), "Didot", serif;
 
-  --radius-soft: 0.5rem;
+  --radius-soft: 0.375rem;
 
-  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 18px 48px rgb(0 0 0 / 0.55),
+    0 0 0 1px rgb(94 234 212 / 0.18);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drift: drift 40s linear infinite;
+  --animate-blink: blink 1.1s steps(1) infinite;
 
   @keyframes rise {
-    from { opacity: 0; transform: translateY(16px); }
+    from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
   }
 }
 
-/* Film credits: wide-tracked caps at small sizes. */
+/* Labels, dates, tags: small monospace, lowercase, lightly tracked. */
 @utility chrome {
-  font-family: var(--font-credit);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  font-weight: 400;
 }
 
 @utility hairline {
   border-color: var(--color-hair);
 }
 
+/* A panel with bracketed corners, like a viewfinder or a HUD frame. */
+@utility frame {
+  position: relative;
+  border: 1px solid var(--color-hair);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.015), transparent 40%), var(--color-panel);
+  border-radius: var(--radius-soft);
+}
+
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
@@ -69,20 +93,22 @@ body {
 h1, h2, h3 {
   font-family: var(--font-credit);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
-/* Film stock: fine grain over everything, plus a corner vignette.
-   Both sit above the page and ignore the pointer. */
+/* Fine grain plus CRT scanlines over everything, and a corner vignette.
+   All of it sits above the page and ignores the pointer. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.13;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.5) 0 1px, transparent 1px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
 }
 
 body::before {
@@ -93,14 +119,61 @@ body::before {
   pointer-events: none;
   background: radial-gradient(
     120% 85% at 50% 45%,
-    transparent 45%,
-    rgb(26 27 31 / 0.1) 100%
+    transparent 50%,
+    rgb(0 0 0 / 0.55) 100%
   );
 }
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-chalk);
+  color: var(--color-ground);
+}
+
+/* Keyboard focus reads as a terminal cursor outline. */
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Blinking block caret. */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: -0.15em;
+  background: var(--color-accent);
+  animation: var(--animate-blink);
+}
+
+/* Spotify card: a framed panel, plus the three-bar equaliser. */
+.tech-card {
+  border: 1px solid var(--color-hair);
+  background: var(--color-panel);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.eq i {
+  width: 2px;
+  background: var(--color-spotify);
+  animation: eq 0.9s ease-in-out infinite;
+}
+.eq i:nth-child(2) { animation-delay: -0.3s; }
+.eq i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes eq {
+  0%, 100% { height: 3px; }
+  50% { height: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret, .eq i { animation: none; }
 }
 
 /* Blueprint grid under everything, faded off at the edges so the page
@@ -110,11 +183,13 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.55;
   background-image:
+    linear-gradient(to right, rgb(94 234 212 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(94 234 212 / 0.07) 1px, transparent 1px),
     linear-gradient(to right, var(--color-hair) 1px, transparent 1px),
     linear-gradient(to bottom, var(--color-hair) 1px, transparent 1px);
-  background-size: 72px 72px;
+  background-size: 192px 192px, 192px 192px, 48px 48px, 48px 48px;
   -webkit-mask-image: radial-gradient(130% 110% at 50% 38%, #000 50%, transparent 100%);
   mask-image: radial-gradient(130% 110% at 50% 38%, #000 50%, transparent 100%);
 }
@@ -137,12 +212,11 @@ body::before {
 
   /* Ragged edges, then bloom. Order matters: rough it up, then light it. */
   filter: url(#mark-grain)
-    drop-shadow(0 1px 0 rgb(26 27 31 / 0.08))
-    drop-shadow(0 0 26px rgb(43 76 126 / 0.1));
+    drop-shadow(0 0 18px rgb(94 234 212 / 0.18));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mark { filter: drop-shadow(0 1px 0 rgb(26 27 31 / 0.08)); }
+  .mark { filter: drop-shadow(0 0 18px rgb(94 234 212 / 0.18)); }
 }
 
 /* ---- The cursor light, and the mist it moves through ---- */
@@ -157,34 +231,43 @@ body::before {
   top: 0;
   left: 0;
   z-index: 70;
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
-  border: 1px solid rgb(26 27 31 / 0.7);
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 1px solid rgb(228 233 239 / 0.75);
   border-radius: 50%;
   pointer-events: none;
-  mix-blend-mode: multiply;
-  box-shadow:
-    0 0 10px 2px rgb(26 27 31 / 0.12),
-    0 0 34px 10px rgb(26 27 31 / 0.06);
-  transition: width 0.3s ease, height 0.3s ease, margin 0.3s ease,
-    border-color 0.3s ease, opacity 0.3s ease;
+  mix-blend-mode: screen;
+  box-shadow: 0 0 12px 1px rgb(94 234 212 / 0.25);
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease,
+    border-color 0.25s ease, border-radius 0.25s ease, opacity 0.3s ease;
 }
 
-/* Over anything interactive the same light opens up rather than
-   swapping for a different shape. */
+.light::before,
+.light::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgb(94 234 212 / 0.9);
+}
+.light::before { width: 1px; height: 4px; margin: -2px 0 0 -0.5px; }
+.light::after { width: 4px; height: 1px; margin: -0.5px 0 0 -2px; }
+
+/* Over anything interactive the ring opens into a square target. */
 .light[data-over="link"] {
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
-  border-color: rgb(26 27 31 / 0.35);
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 4px;
+  border-color: rgb(94 234 212 / 0.7);
 }
 
 .light[data-over="accent"] {
-  border-color: rgb(43 76 126 / 0.9);
+  border-color: rgb(94 234 212 / 0.95);
   box-shadow:
-    0 0 12px 2px rgb(43 76 126 / 0.25),
-    0 0 42px 12px rgb(43 76 126 / 0.1);
+    0 0 14px 2px rgb(94 234 212 / 0.35),
+    0 0 42px 12px rgb(94 234 212 / 0.12);
 }
 
 .mist {
@@ -192,7 +275,7 @@ body::before {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 1;
   /* A canvas is a replaced element: without an explicit size it draws at
      its bitmap size, which here is a quarter of the viewport. */
   width: 100%;
@@ -226,7 +309,7 @@ body::before {
 .pile-item:focus-within {
   transform: rotate(0deg) translateY(-6px) scale(1.03);
   z-index: 60;
-  filter: drop-shadow(0 16px 34px rgb(26 27 31 / 0.16));
+  filter: drop-shadow(0 16px 34px rgb(0 0 0 / 0.5));
 }
 
 @media (max-width: 640px) {
@@ -243,4 +326,10 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .pile-item { transition: none; }
   .light { transition: none; }
+}
+
+/* Anchor jumps land below the docked header, not under it. */
+section[id],
+footer[id] {
+  scroll-margin-top: 84px;
 }

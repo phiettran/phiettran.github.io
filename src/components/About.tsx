@@ -44,7 +44,7 @@ export default function About() {
   return (
     <section id="about" className="overflow-hidden px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-5xl">
-        <SectionHead title="about me" />
+        <SectionHead index={3} title="about me" command="cat about.md" />
 
         {/* Deliberately outside the pile. At pile scale it either got lost
             among the cards or, sized up, covered their text — the scatter
@@ -79,7 +79,7 @@ export default function About() {
                       className="block h-auto w-full rounded-[calc(var(--radius-soft)-0.5rem)]"
                     />
                     {item.caption && (
-                      <figcaption className="font-script mt-2 text-center text-base text-dim">
+                      <figcaption className="chrome mt-2 text-center text-xs text-dim">
                         {item.caption}
                       </figcaption>
                     )}
@@ -92,7 +92,7 @@ export default function About() {
               return (
                 <div key={`f-${i}`} className="pile-item" style={style} tabIndex={0}>
                   <div className="rounded-[var(--radius-soft)] border border-hair bg-panel px-5 py-4 shadow-soft">
-                    <p className="chrome text-xs text-dim">{item.label}</p>
+                    <p className="chrome text-xs text-accent/80">{item.label ? `${item.label}:` : "//"}</p>
                     <p className="mt-1 text-[1.05rem] leading-snug text-chalk/85">
                       {item.value}
                     </p>
@@ -104,8 +104,8 @@ export default function About() {
             return (
               <div key={`n-${i}`} className="pile-item" style={style} tabIndex={0}>
                 <div className="flex gap-3 rounded-[var(--radius-soft)] border border-hair bg-panel px-5 py-4 shadow-soft">
-                  <span className="font-script text-xl leading-none text-accent/70">
-                    {item.index}
+                  <span className="chrome pt-0.5 text-xs leading-none text-accent/80">
+                    {String(item.index).padStart(2, "0")}
                   </span>
                   <span className="leading-relaxed text-chalk/80">{item.text}</span>
                 </div>

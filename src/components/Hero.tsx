@@ -199,7 +199,7 @@ export default function Hero() {
           <img
             src="/headshot.jpg"
             alt={profile.name}
-            className="block aspect-square w-full object-cover contrast-[1.06] saturate-[1.05] brightness-[0.97]"
+            className="block aspect-square w-full object-cover contrast-[1.08] saturate-[0.9] brightness-[0.92]"
             style={{
               maskImage:
                 "radial-gradient(130% 115% at 50% 42%, #000 52%, transparent 100%)",
@@ -213,7 +213,7 @@ export default function Hero() {
             the avatar — a full-width rule cut straight through both. */}
         <div
           ref={ruleRef}
-          className="absolute left-1/2 top-[52px] hidden w-[min(640px,46vw)] origin-center text-ash sm:block"
+          className="absolute left-1/2 top-[50px] hidden w-[min(560px,42vw)] origin-center text-ash sm:block"
           style={{ transform: "translateX(-50%) scaleX(0)", opacity: 0 }}
         >
           <Divider />
@@ -224,11 +224,20 @@ export default function Hero() {
       <section ref={stageRef} id="top" className="relative h-[220vh]">
         <div className="sticky top-0 h-screen overflow-hidden">
           <div ref={metaRef} className="absolute inset-0 z-20">
-            <span className="chrome absolute bottom-6 left-6 rounded-full border border-hair px-3 py-1.5 text-[0.62rem] text-dim">
-              {profile.role}
-            </span>
-            <div className="chrome absolute bottom-6 right-6 max-w-[42ch] text-right text-[0.62rem] leading-relaxed text-dim">
-              {profile.blurb}
+            <div className="chrome absolute bottom-6 left-6 text-[0.72rem] leading-relaxed text-dim">
+              <p>
+                <span className="text-accent">~</span>
+                <span className="text-ash"> $ </span>whoami
+              </p>
+              <p className="text-chalk">
+                {profile.name} — {profile.role}
+                <span className="caret" aria-hidden="true" />
+              </p>
+            </div>
+            <div className="chrome absolute bottom-6 right-6 max-w-[42ch] text-right text-[0.72rem] leading-relaxed text-dim">
+              <p>{profile.blurb}</p>
+              <p className="text-ash">{profile.focus}</p>
+              <p className="mt-2 text-accent/80">scroll ↓</p>
             </div>
           </div>
         </div>

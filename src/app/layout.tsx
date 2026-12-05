@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Jost, Bodoni_Moda } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/site";
 import Atmosphere from "@/components/Atmosphere";
@@ -15,24 +15,32 @@ const display = Bodoni_Moda({
   display: "swap",
 });
 
-/* Jost stands in for Futura, the face film credits have used for decades. */
-const jost = Jost({
+/* Headings and body. Geometric but engineered, not friendly-round. */
+const sans = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-jost",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-sans-face",
+  display: "swap",
+});
+
+/* Every label, date, tag and command line. */
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono-face",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.role}`,
-  description: profile.blurb,
+  description: `${profile.role} · ${profile.blurb} · ${profile.focus}`,
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jost.variable} ${display.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable}`}>
       <body className="bg-ground text-chalk antialiased">
         <Atmosphere />
         {children}
